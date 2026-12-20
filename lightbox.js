@@ -1,4 +1,4 @@
-// Click or tap any image with a data-full attribute to see a larger version.
+// Click or touch any image with a data-full attribute to see a larger version.
 (function () {
   var thumbs = document.querySelectorAll('img[data-full]');
   if (!thumbs.length) return;

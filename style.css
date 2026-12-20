@@ -391,6 +391,9 @@ a { color: inherit; }
 .book-logo-unwind {
   height: 44px;
 }
+.book-logo-vacasa {
+  height: 64px;
+}
 .book-cta {
   display: inline-flex;
   align-items: center;
@@ -454,6 +457,14 @@ a { color: inherit; }
 }
 .steps-spaced .media-row,
 .steps-spaced .step-note { margin-top: 14px; }
+
+/* Full-width animation or photo inside a card */
+.card-media {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
 
 /* Documentation link */
 .doc-link {
