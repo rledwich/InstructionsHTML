@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121a15">
+  <title>Book Your Next Stay · The Evergreen Bear</title>
+  <link rel="icon" href="images/profile-icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <a class="back" href="index.html">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      Cabin Guide
+    </a>
+    <div class="page-title">
+      <span class="row-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span>
+      <h1>Book Your Next Stay</h1>
+    </div>
+
+    <p class="book-intro">Loved your stay? The Evergreen Bear is available to book on all major platforms. Book direct for the best rate.</p>
+
+    <button class="share-btn" type="button" id="share-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+      <span class="share-label">Share with a friend</span>
+    </button>
+
+    <div class="book-list">
+
+      <a class="book-card" href="https://unwindluxuryvacations.com/property/evergreen-bear-ea6c" target="_blank" rel="noopener">
+        <div class="book-logo-wrap">
+          <img src="images/Unwind.png" alt="Unwind Luxury Vacations" class="book-logo book-logo-unwind">
+        </div>
+        <span class="book-cta">Book Direct <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="book-card" href="https://www.airbnb.com/rooms/1538577999377677074" target="_blank" rel="noopener">
+        <div class="book-logo-wrap">
+          <img src="images/airbnb-logo.svg" alt="Airbnb" class="book-logo">
+        </div>
+        <span class="book-cta">View on Airbnb <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="book-card" href="https://www.vrbo.com/4921419" target="_blank" rel="noopener">
+        <div class="book-logo-wrap">
+          <img src="images/vrbo-logo.svg" alt="VRBO" class="book-logo">
+        </div>
+        <span class="book-cta">View on VRBO <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="book-card" href="https://www.booking.com/hotel/us/mountain-lux-lodge-views-hot-tub-firepits.html" target="_blank" rel="noopener">
+        <div class="book-logo-wrap">
+          <img src="images/booking-logo.svg" alt="Booking.com" class="book-logo">
+        </div>
+        <span class="book-cta">View on Booking.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="book-card" href="https://www.vacasa.com/unit/1042764" target="_blank" rel="noopener">
+        <div class="book-logo-wrap">
+          <img src="images/vacasa-logo.svg" alt="Vacasa" class="book-logo">
+        </div>
+        <span class="book-cta">View on Vacasa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="book-card" href="https://homes-and-villas.marriott.com/en/properties/40601959-blue-ridge-luxury-mountain-lodge-views-hot-tub-and-firepit" target="_blank" rel="noopener">
+        <div class="book-logo-wrap">
+          <img src="images/marriott-logo.svg" alt="Marriott Homes &amp; Villas" class="book-logo">
+        </div>
+        <span class="book-cta">View on Marriott <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+
+    </div>
+
+  </main>
+  <script>
+    const SHARE_URL = 'https://unwindluxuryvacations.com/property/evergreen-bear-ea6c';
+    const SHARE_TITLE = 'The Evergreen Bear · Blue Ridge, GA';
+    const SHARE_TEXT = 'Check out The Evergreen Bear, a luxury mountain cabin in Blue Ridge, GA.';
+    const shareBtn = document.getElementById('share-btn');
+    const shareLabel = shareBtn.querySelector('.share-label');
+
+    shareBtn.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL });
+        } catch (e) { /* closed share sheet */ }
+        return;
+      }
+      copyLink();
+    });
+
+    function copyLink() {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(SHARE_URL).then(flashCopied);
+      } else {
+        const el = document.createElement('textarea');
+        el.value = SHARE_URL;
+        el.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+        document.body.appendChild(el);
+        el.focus();
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        flashCopied();
+      }
+    }
+
+    function flashCopied() {
+      shareBtn.classList.add('copied');
+      shareLabel.textContent = 'Link copied';
+      setTimeout(() => {
+        shareBtn.classList.remove('copied');
+        shareLabel.textContent = 'Share with a friend';
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

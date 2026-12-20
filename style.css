@@ -355,6 +355,57 @@ a { color: inherit; }
 @media (hover: hover) { .copy-btn:hover { background: rgba(255,255,255,.18); color: #fff; } }
 .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 
+/* ── Booking page ──────────────────────────────────────────────── */
+.book-intro {
+  margin: 0 0 20px;
+  font-size: .95rem;
+  color: rgba(255,255,255,.55);
+  line-height: 1.6;
+}
+.book-list {
+  display: grid;
+  gap: 12px;
+}
+.book-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 16px;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease, background-color .15s ease;
+}
+.book-card:active { transform: scale(.985); background: rgba(255,255,255,.12); }
+@media (hover: hover) { .book-card:hover { background: rgba(255,255,255,.11); border-color: rgba(168,212,190,.3); } }
+.book-logo-wrap {
+  flex: 1;
+}
+.book-logo {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+.book-logo-unwind {
+  height: 44px;
+}
+.book-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: #a8d4be;
+  white-space: nowrap;
+}
+.book-cta svg {
+  width: 14px;
+  height: 14px;
+  stroke: #a8d4be;
+}
+
 /* ── Warning card ──────────────────────────────────────────────── */
 .card-warning {
   background: rgba(200, 100, 30, 0.15);
@@ -511,4 +562,36 @@ a { color: inherit; }
   margin: 0;
   font-size: .82rem;
   color: rgba(255,255,255,.3);
+}
+
+/* Share button (book page) — matches .book-card */
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 14px 20px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 16px;
+  color: #a8d4be;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease, background-color .15s ease, border-color .15s ease;
+}
+.share-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+.share-btn:active { transform: scale(.985); background: rgba(255,255,255,.07); }
+.share-btn.copied { border-color: rgba(168,212,190,.4); }
+@media (hover: hover) { .share-btn:hover { background: rgba(255,255,255,.05); border-color: rgba(168,212,190,.3); } }
+.share-note {
+  margin: 10px 4px 0;
+  text-align: center;
+  font-size: .82rem;
+  color: rgba(255,255,255,.35);
+  line-height: 1.5;
 }
