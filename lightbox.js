@@ -31,6 +31,15 @@
     close.setAttribute('aria-label', 'Close');
     close.innerHTML = '&times;';
 
+    // Scale small images up on tall screens so they are worth opening.
+    big.addEventListener('load', function () {
+      var target = Math.min(560, Math.round(window.innerHeight * 0.8));
+      if (big.naturalHeight < target && window.innerHeight > 700) {
+        big.style.height = target + 'px';
+        big.style.width = 'auto';
+      }
+    });
+
     overlay.appendChild(big);
     overlay.appendChild(close);
     document.body.appendChild(overlay);
