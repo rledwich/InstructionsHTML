@@ -106,10 +106,13 @@ body.home-page
     ├── .sheet-icon-wrap   ← squircle icon, straddles the photo and panel
     └── main.container
         ├── .sheet-titles  ← cabin name, tagline, address
-        ├── .section-label ("Your Stay")
-        ├── nav.guide-list ← .row links, in this order:
-        │     WiFi, TVs & Streaming, Dishwasher, Fireplace, Hot Tub,
-        │     Heating & Air Conditioning, Laundry, Outdoor Grill, Outdoor Deck Firepit
+        ├── .section-label ("Inside the Cabin")
+        ├── nav.guide-list ← indoor rows, in this order:
+        │     WiFi, TVs & Streaming, Dishwasher, Coffee Maker, Fireplace,
+        │     Heating & Air Conditioning, Laundry
+        ├── .section-label ("Outdoors", 24px gap above)
+        ├── nav.guide-list ← outdoor rows, in this order:
+        │     Hot Tub, Outdoor Grill, Outdoor Deck Firepit, EV Charger
         ├── .section-label ("Come Back Soon")
         └── nav.guide-list ← "Book Your Next Stay" row
 footer.site-footer         ← managed-by line, email, phone, booking note

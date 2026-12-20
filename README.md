@@ -18,15 +18,17 @@ For design rules, components and copy conventions, see [`STYLE_GUIDE.md`](STYLE_
 | `wifi.html` | Network name and password, copy button, QR code, Android join button, mesh details | Done |
 | `tv-streaming.html` | YouTube TV, Fire TV remote, local channels, own streaming services | Done |
 | `dishwasher.html` | Starting a cycle with photos and an animated GIF, user manual link | Done |
+| `coffee-maker.html` | Single-serve pods, full carafe, user manual link | Done |
 | `fireplace.html` | Remote use, good to know, troubleshooting and relighting the pilot, user manual link | Done |
 | `outdoor-grill.html` | Lighting the Weber Genesis S-335, shutting it down, user manual link | Done |
 | `outdoor-deck-firepit.html` | Lighting the deck firepit, gas warning, animated GIF | Done |
+| `ev-charger.html` | Tesla Wall Connector: handle, NACS plug, charging lights, technical details | Done |
 | `book.html` | Book the next stay on six platforms, share button | Done |
-| `hot-tub.html` | Cover, temperature and care | **Original template, not yet restyled** |
-| `heating-cooling.html` | Thermostat settings | **Original template, not yet restyled** |
-| `laundry.html` | Washer and dryer | **Original template, not yet restyled** |
+| `hot-tub.html` | Glass warning, cover, control panel, temperature, jets, waterfall and jet adjustment | Done |
+| `heating-cooling.html` | Three Ecobee thermostat zones: changing, heating and cooling, open-door note, user manual link | Done |
+| `laundry.html` | LG WashTower: power, laundry pod, washer and dryer cycles, lint tray, user manual link | Done |
 
-The three unfinished pages still use the original light header and placeholder text. They will look out of place next to the others until they are rebuilt.
+Every page is in the dark design.
 
 ## Other files
 
@@ -47,7 +49,7 @@ The three unfinished pages still use the original light header and placeholder t
 | `images/Unwind.png`, `airbnb-logo.svg`, `vrbo-logo.svg`, `booking-logo.svg`, `vacasa-logo.png`, `marriott-logo.svg` | Booking page logos, white versions made for the dark cards |
 | `images/tv/` | Fire TV remote photo |
 | `images/Fireplace-Remote.jpg`, `images/fireplace-remote-web.jpg` | Fireplace remote photo (original and web copy) |
-| `images/fireplace/`, `dishwasher/`, `outdoorgrill/`, `outdoordeckfirepit/` | Photos for each page |
+| `images/fireplace/`, `dishwasher/`, `coffeemaker/`, `evcharger/`, `heatingac/`, `hottub/`, `laundry/`, `outdoorgrill/`, `outdoordeckfirepit/` | Photos for each page |
 
 Each photo folder holds the **original** photos (used for the enlarged view) and small `*-web.jpg` copies (shown on the page). Animated GIFs are already compressed.
 
@@ -89,7 +91,10 @@ Each page is self-contained HTML. Open the page, change the text, and redeploy. 
 
 ## To do and housekeeping
 
-- Rebuild `hot-tub.html`, `heating-cooling.html` and `laundry.html` in the new design.
+- **`images/evcharger/Charging.mov` (6 MB)** is not used by the site (the page uses `charging.gif`). It is under the file limit, but you can move it out.
+- **`images/hottub/HotTub-JetsOn.mov` (31 MB) must be moved out of the project.** It is over Cloudflare's 25 MB file limit and nothing uses it now that `jets-on.gif` exists.
+- `images/hottub/` also holds the full-size original photos (about 35 MB in total). The page uses the smaller `*-web.jpg` and `*-full.jpg` copies, so the originals can be moved out to keep the site light.
 - `images/booking-logo.png`, `marriott-logo.png` and `vrbo-logo.png` are empty leftovers from failed downloads. Nothing uses them, so they can be deleted.
 - The Airbnb logo is still its coral color. The others are white (Booking.com has a light blue ".com"). Make the Airbnb logo white too if you want them to match.
-- No user manual link yet for the hot tub, heating and air conditioning, or laundry pages.
+- No user manual link yet for the hot tub (a Caldera Spas model).
+- The heating page links the Ecobee3 user guide, but the exact Ecobee model in each zone is not recorded. The page subtitle just says "Ecobee thermostat".

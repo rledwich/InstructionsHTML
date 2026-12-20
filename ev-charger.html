@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121a15">
+  <title>EV Charger · The Evergreen Bear</title>
+  <link rel="icon" href="images/profile-icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <a class="back" href="index.html">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      Cabin Guide
+    </a>
+    <div class="page-title">
+      <span class="row-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 8-11h-6z"/></svg></span>
+      <h1>EV Charger</h1>
+    </div>
+
+    <img class="page-banner" src="images/evcharger/ev-banner-web.jpg" data-full="images/evcharger/EVHero.jpeg" alt="An electric car charging at the Tesla Wall Connector beside the cabin" width="640" height="427">
+
+    <section class="card">
+      <div class="ytv-header">
+        <h2 style="margin:0">Charging Your Vehicle</h2>
+        <span class="pill-included">Free for guests</span>
+      </div>
+      <p class="card-body">The property has a Tesla Wall Connector that any guest with an electric vehicle can use for free.</p>
+      <ol class="steps steps-spaced" style="margin-top:14px">
+        <li>
+          <strong>Find the handle.</strong>
+          <div class="media-row">
+            <p>Looking at the wall connector, the handle is on the right side.</p>
+            <img src="images/evcharger/WallConnector.jpeg" data-full="images/evcharger/WallConnector.jpeg" alt="The Tesla Wall Connector mounted on a post with its cable coiled around it" width="480" height="640">
+          </div>
+          <div class="media-row">
+            <p>This is the handle you will plug into your vehicle.</p>
+            <img src="images/evcharger/WallConnectorHandle.jpeg" data-full="images/evcharger/WallConnectorHandle.jpeg" alt="The charging handle held in a hand" width="480" height="640">
+          </div>
+        </li>
+        <li>
+          <strong>Plug it in.</strong>
+          <div class="media-row">
+            <p>The handle plugs into a standard NACS port, the type used by Rivian and Tesla vehicles.</p>
+            <img src="images/evcharger/NACs-INPUT.jpeg" data-full="images/evcharger/NACs-INPUT.jpeg" alt="A NACS charging port on a vehicle" width="480" height="640">
+          </div>
+        </li>
+        <li>
+          <strong>Check the connection.</strong>
+          <div class="media-row">
+            <p>Once connected, the wall connector talks to your vehicle and begins charging.</p>
+            <img src="images/evcharger/WallConnected-Connected.jpeg" data-full="images/evcharger/WallConnected-Connected.jpeg" alt="The handle plugged into a vehicle, with a green light on the port" width="480" height="640">
+          </div>
+        </li>
+        <li>
+          <strong>Watch the lights.</strong>
+          <p class="step-note">While your vehicle charges, the wall connector animates its status lights.</p>
+          <img class="card-media" style="margin:14px auto 0;max-width:200px" src="images/evcharger/charging.gif" alt="The wall connector's green status light animating while charging" width="240" height="370">
+        </li>
+        <li>
+          <strong>Charging stops at your vehicle's limit.</strong>
+          <p class="step-note">The wall connector has no charge limit or time-out of its own. It keeps charging until your vehicle reaches the limit set in the vehicle.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Technical Details</h2>
+      <div class="field">
+        <span class="label">Connector</span>
+        <span class="value-sm">NACS standard</span>
+      </div>
+      <div class="field">
+        <span class="label">Maximum charge rate</span>
+        <span class="value-sm">40 amps</span>
+      </div>
+      <div class="field">
+        <span class="label">Breaker</span>
+        <span class="value-sm">50 amps</span>
+      </div>
+      <div class="field">
+        <span class="label">Adapters</span>
+        <span class="value-sm">This will charge non-Tesla vehicles, but if your vehicle needs an adapter, you'll need to bring your own.</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Documentation</h2>
+      <a class="doc-link" href="https://energylibrary.tesla.com/docs/Public/Charging/WallConnector/Gen3/Install/1PNA/g3_wc_install_1pna.pdf" target="_blank" rel="noopener">
+        <span class="doc-text">
+          <span class="doc-title">User Manual</span>
+          <span class="doc-sub">Tesla Wall Connector, Gen 3</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    </section>
+  </main>
+  <script src="lightbox.js" defer></script>
+</body>
+</html>

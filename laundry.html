@@ -3,38 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#24473a">
+  <meta name="theme-color" content="#121a15">
   <title>Laundry · The Evergreen Bear</title>
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="icon" href="images/profile-icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html">
-      <img class="logo" src="logo.svg" alt="The Evergreen Bear logo" width="80" height="80">
-      <div class="brand-name">The Evergreen Bear</div>
-    </a>
-    <p class="address">741 Price Road, Blue Ridge, GA 30064</p>
-  </header>
   <main class="container">
-    <a class="back" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Cabin Guide</a>
+    <a class="back" href="index.html">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      Cabin Guide
+    </a>
     <div class="page-title">
       <span class="row-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 7.5h16"/><circle cx="7.5" cy="5.25" r=".8" fill="currentColor" stroke="none"/><circle cx="10" cy="5.25" r=".8" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r="4.5"/><path d="M8.6 15c1.1-.8 2.3-.8 3.4 0s2.3.8 3.4 0"/></svg></span>
       <h1>Laundry</h1>
     </div>
+
     <section class="card">
-      <h2>How to use</h2>
-      <ol class="steps">
-        <li>[Step 1]</li>
-        <li>[Step 2]</li>
-        <li>[Step 3]</li>
+      <h2>Using the WashTower</h2>
+      <div class="media-row">
+        <p>For your convenience, the cabin has an LG WashTower, so you can do your laundry during your stay. The washer is on the bottom and the dryer is on the top.</p>
+        <img class="wide" src="images/laundry/WashTower-Off.jpg" data-full="images/laundry/WashTower-Off.jpg" alt="The LG WashTower with the dryer on top and the washer below" width="480" height="640">
+      </div>
+      <ol class="steps steps-spaced" style="margin-top:20px">
+        <li>
+          <strong>Turn on the washer or dryer.</strong>
+          <div class="media-row">
+            <p>To use either one, touch the power button on the left side of its control panel, marked <strong>WASHER</strong> or <strong>DRYER</strong>.</p>
+            <img src="images/laundry/WashTower-On.jpeg" data-full="images/laundry/WashTower-On.jpeg" alt="The WashTower powered on with both control panels lit" width="480" height="640">
+          </div>
+        </li>
+        <li>
+          <strong>Add a laundry pod.</strong>
+          <div class="media-row">
+            <p>For washing, use the provided laundry pods. Open the detergent drawer on the upper left. Place a pod in the bottom left container, then close the drawer.</p>
+            <img src="images/laundry/WashTower-LaundryPod.jpeg" data-full="images/laundry/WashTower-LaundryPod.jpeg" alt="Detergent drawer open with a laundry pod in the bottom left container" width="480" height="640">
+          </div>
+        </li>
+        <li>
+          <strong>Start the washer.</strong>
+          <div class="media-row">
+            <p>For most washes, touch <strong>NORMAL</strong>, then touch the <strong>PLAY/PAUSE</strong> button on the right.</p>
+            <img class="wide" src="images/laundry/WashTower-Wash-Controls.jpeg" data-full="images/laundry/WashTower-Wash-Controls.jpeg" alt="Washer control panel with the Normal cycle and the play and pause button" width="640" height="480">
+          </div>
+        </li>
+        <li>
+          <strong>Start the dryer.</strong>
+          <div class="media-row">
+            <p>Load your clothes in the dryer. Touch <strong>NORMAL</strong>, then touch the <strong>PLAY/PAUSE</strong> button to start the dryer.</p>
+            <img class="wide" src="images/laundry/WashTower-Dryer-Controls.jpeg" data-full="images/laundry/WashTower-Dryer-Controls.jpeg" alt="Dryer control panel with the Normal cycle and the play and pause button" width="640" height="480">
+          </div>
+        </li>
+        <li>
+          <strong>Empty the lint tray.</strong>
+          <p class="step-note">After using the dryer, remember to empty the lint tray inside the door.</p>
+        </li>
       </ol>
     </section>
+
     <section class="card">
-      <h2>Good to know</h2>
-      <p>[Tips, cautions, or where supplies are kept]</p>
+      <h2>Documentation</h2>
+      <a class="doc-link" href="https://gscs-b2c.lge.com/downloadFile?fileId=az0cUnE9FYtZ5VSOyz3ktg" target="_blank" rel="noopener">
+        <span class="doc-text">
+          <span class="doc-title">User Manual</span>
+          <span class="doc-sub">LG WashTower WKEX200HBA</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
     </section>
   </main>
-  <footer class="site-footer">Questions? Contact your host through your booking app.</footer>
+  <script src="lightbox.js" defer></script>
 </body>
 </html>
