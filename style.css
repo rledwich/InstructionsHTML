@@ -487,6 +487,95 @@ a { color: inherit; }
 .doc-sub { font-size: .85rem; color: rgba(255,255,255,.5); }
 .doc-link .chevron { color: rgba(255,255,255,.35); }
 
+/* Tappable place row that opens the maps picker */
+.place-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  text-decoration: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease, background-color .15s ease;
+}
+.place-link + .place-link { margin-top: 10px; }
+.place-link:active { transform: scale(.985); background: rgba(255,255,255,.12); }
+@media (hover: hover) { .place-link:hover { background: rgba(255,255,255,.11); border-color: rgba(168,212,190,.3); } }
+.place-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.place-title { font-size: 1rem; font-weight: 600; color: #f0ece3; }
+.place-sub { font-size: .9rem; color: rgba(255,255,255,.55); line-height: 1.4; }
+.place-link .pin-icon { flex: none; width: 20px; height: 20px; color: rgba(255,255,255,.35); }
+
+/* Maps picker bottom sheet */
+.maps-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(8, 12, 10, .6);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.maps-sheet {
+  width: 100%;
+  max-width: 480px;
+  background: #1a2420;
+  border: 1px solid rgba(255,255,255,.1);
+  border-bottom: none;
+  border-radius: 20px 20px 0 0;
+  padding: 10px 16px calc(16px + env(safe-area-inset-bottom));
+  box-shadow: 0 -12px 40px rgba(0,0,0,.5);
+}
+.maps-sheet-handle {
+  width: 36px;
+  height: 4px;
+  margin: 4px auto 14px;
+  border-radius: 2px;
+  background: rgba(255,255,255,.25);
+}
+.maps-sheet-title { font-size: 1.05rem; font-weight: 600; color: #f0ece3; margin: 0 4px 12px; }
+.maps-sheet-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 8px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  color: #f0ece3;
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.maps-sheet-option:active { background: rgba(255,255,255,.12); }
+.maps-sheet-cancel {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 14px;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,.55);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+body.maps-open { overflow: hidden; }
+
 /* Click-to-enlarge photos */
 img.zoomable { cursor: zoom-in; }
 img.zoomable:focus-visible { outline: 3px solid #a8d4be; outline-offset: 2px; }
