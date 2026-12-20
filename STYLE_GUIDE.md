@@ -1,6 +1,6 @@
 # The Evergreen Bear — Style Guide
 
-Rules for keeping every page of the cabin guide looking and sounding the same. Use it when adding or editing pages. For the file list, hosting and housekeeping, see [`README.md`](README.md).
+Rules for keeping every page of the cabin guide looking and sounding the same. Use it when adding or editing pages. For the file list, hosting, and housekeeping, see [`README.md`](README.md).
 
 ---
 
@@ -35,8 +35,10 @@ A **dark, immersive guide** that feels like a native phone app, inspired by Appl
 | `rgba(255,255,255,.4)` | Field labels and section labels |
 | `rgba(255,255,255,.7)` | Instruction text beside photos |
 | `rgba(16,22,18,.65)` | Home page frosted panel (with `blur(28px)`) |
-| `rgba(200,100,30,.15)` / `.35` / `#e8a060` | Warning card background, border and icon |
-| `rgba(100,200,140,.15)` / `.35` / `#7dd4a8` | "Included with your stay" pill background, border and text |
+| `rgba(200,100,30,.15)` / `.35` / `#e8a060` | Warning card background, border, and icon |
+| `rgba(100,200,140,.15)` / `.35` / `#7dd4a8` | Green pill (`.pill-included`) background, border, and text |
+| `#1a2420` | Maps picker sheet background |
+| `rgba(8,12,10,.6)` | Maps picker backdrop |
 | `rgba(8,12,10,.88)` | Photo viewer backdrop |
 | `#fff` | White tile behind remote photos |
 
@@ -52,7 +54,7 @@ A **dark, immersive guide** that feels like a native phone app, inspired by Appl
 | Instruction body text | Sentence case | "Hold the **START/PAUSE** button for 3 seconds." |
 | Field labels, buttons, link text, captions, subtitles | Sentence case | "Book direct", "College sports", "Select to join — Android" |
 
-**Control labels** (the printed names on buttons, knobs and switches that we call out in instructions, such as ON, OFF, PILOT, HIGH, START/PAUSE, PROGRAM) are written in **bold capitals**, wherever they appear: step titles, instruction text, warnings and field values. Example: "Turn the knob to **PILOT** and push it in."
+**Control labels** (the printed names on buttons, knobs, and switches that we call out in instructions, such as ON, OFF, PILOT, HIGH, START/PAUSE, PROGRAM) are written in **bold capitals**, wherever they appear: step titles, instruction text, warnings, and field values. Example: "Turn the knob to **PILOT** and push it in."
 
 Other rules:
 
@@ -61,6 +63,20 @@ Other rules:
 - Touch actions: use "Select" or "Touch", never "Tap". Physical buttons use "Press" or "Hold".
 - On-screen menu names in apps (Live, Library, Sports) are bold with a normal capital letter, not all caps.
 - **Manual links:** the card is titled "Documentation". Each link says "User Manual" with the make and model as the subtitle (for example "Weber Genesis S-335"). No "PDF" or file-type wording.
+
+---
+
+## Punctuation
+
+**Always use the Oxford comma.** In any list of three or more items, put a comma before the final "and", "or", or "&". This applies everywhere: instructions, subtitles, labels, image alt text, and these docs.
+
+| Wrong | Right |
+|---|---|
+| "the kitchen island, the table or the coffee table" | "the kitchen island, the table, or the coffee table" |
+| "Living Room, Primary Bedroom and Basement" | "Living Room, Primary Bedroom, and Basement" |
+| "Cover, temperature & care" | "Cover, temperature, & care" |
+
+A pair joined inside one item does not need a comma ("wine and hard cider tasting", "heating and cooling").
 
 ---
 
@@ -113,9 +129,11 @@ body.home-page
         ├── .section-label ("Outdoors", 24px gap above)
         ├── nav.guide-list ← outdoor rows, in this order:
         │     Hot Tub, Outdoor Grill, Outdoor Deck Firepit, EV Charger
+        ├── .section-label ("Local Favorites")
+        ├── nav.guide-list ← Restaurants, Things to Do
         ├── .section-label ("Come Back Soon")
         └── nav.guide-list ← "Book Your Next Stay" row
-footer.site-footer         ← managed-by line, email, phone, booking note
+footer.site-footer         ← managed-by line, email and phone (each on its own line), booking note
 ```
 
 ---
@@ -132,6 +150,7 @@ body
     ├── section.card.card-warning   ← optional, for gas appliances
     └── section.card            ← "Documentation" with the manual link
 script lightbox.js              ← only on pages with enlargeable photos
+script maps-picker.js           ← only on pages with place links (restaurants, things to do)
 ```
 
 Subpages have no header bar and no footer. The back link and the page title are the navigation.
@@ -196,8 +215,23 @@ Add `data-full="path/to/original"` to any image and load `<script src="lightbox.
 </section>
 ```
 
+### Place link and maps picker
+Used on the Restaurants and Things to Do pages. Each place is a `<button class="place-link">` with the name, a short description or the town, and a pin icon. Selecting it opens a bottom sheet with "Open in Apple Maps", "Open in Google Maps", and Cancel. Load `<script src="maps-picker.js" defer></script>` on any page that uses it.
+```html
+<button class="place-link" type="button" data-name="Mercier Orchards" data-query="Mercier Orchards, Blue Ridge, GA">
+  <span class="place-text">
+    <span class="place-title">Mercier Orchards</span>
+    <span class="place-sub">Blue Ridge, GA</span>
+  </span>
+  <!-- pin svg, class="pin-icon" -->
+</button>
+```
+- `data-name` is the name shown in the sheet ("Get directions to …"). Write `&` as a plain `&` here.
+- `data-query` is the map search: the place name plus its town and state. Both map links are built from it.
+- A card can start with a `.card-body` paragraph describing the place, followed by one or more place links.
+
 ### Other components
-- **Included pill:** `.pill-included` ("Included with your stay") next to the YouTube TV logo.
+- **Green pill:** `.pill-included` for short highlights: "Included with your stay" next to the YouTube TV logo, "Free for guests" on the EV charger card, and "Just 2 miles away!" on Bear Claw Vineyards. Inside a place link, add `style="align-self:flex-start;margin-top:6px"` so it sits under the subtitle.
 - **Animation in a card:** `<img class="card-media" src="….gif">` shows a GIF at full card width.
 - **Copy button:** `.copy-btn` on a `.value.mono` field. Uses the clipboard API, with an `execCommand` fallback for plain HTTP and older iOS. Turns green for 2 seconds after copying.
 - **WiFi QR code:** `images/wifi-qr.png`, made with the Python `qrcode` library (`fill_color="#0e1510"`, white background). iPhones join by scanning it with the Camera app.
@@ -251,9 +285,9 @@ Applied to `.sheet-wrap` on the home page: `0.45s cubic-bezier(.22,.68,0,1.2)`.
 
 1. Copy a finished page with a similar layout (`fireplace.html` for steps with photos) and rename it.
 2. Change `<title>`, the icon in `.page-title`, and the `<h1>` (Title Case).
-3. Write panel titles in Title Case, step titles in sentence case, and control labels in bold capitals.
+3. Write panel titles in Title Case, step titles in sentence case, and control labels in bold capitals. Use the Oxford comma in every list.
 4. Add photos, make web copies, and set `data-full` on each image.
-5. For a gas appliance, add the warning card. If a manual exists, add a Documentation card.
+5. For a gas appliance, add the warning card. If a manual exists, add a Documentation card. For a list of places, use place links and load `maps-picker.js`.
 6. Add a matching `.row` to `index.html` and place it in the list order shown above.
 7. Preview on a phone, then deploy.
 

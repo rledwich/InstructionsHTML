@@ -1,4 +1,4 @@
-// Tap any button with class "place-link" and a data-query to choose Apple Maps or Google Maps.
+// Select any button with class "place-link" and a data-query to choose Apple Maps or Google Maps.
 (function () {
   var buttons = document.querySelectorAll('button.place-link[data-query]');
   if (!buttons.length) return;

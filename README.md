@@ -1,12 +1,12 @@
 # The Evergreen Bear — Cabin Guest Guide
 
-A static web app that serves as a digital guest guide for **The Evergreen Bear**, a cabin at 741 Price Road, Blue Ridge, GA 30064. Guests open it on their phone to find instructions for the WiFi, TVs, appliances and outdoor features.
+A static web app that serves as a digital guest guide for **The Evergreen Bear**, a cabin at 741 Price Road, Blue Ridge, GA 30064. Guests open it on their phone to find instructions for the WiFi, TVs, appliances, and outdoor features, plus local restaurant and activity recommendations.
 
 **Live site:** https://evergreenbear.blueridgega.workers.dev
 
 No frameworks and no build step. Just HTML, CSS, a little JavaScript, and images.
 
-For design rules, components and copy conventions, see [`STYLE_GUIDE.md`](STYLE_GUIDE.md).
+For design rules, components, and copy conventions, see [`STYLE_GUIDE.md`](STYLE_GUIDE.md).
 
 ---
 
@@ -22,7 +22,9 @@ For design rules, components and copy conventions, see [`STYLE_GUIDE.md`](STYLE_
 | `fireplace.html` | Remote use, good to know, troubleshooting and relighting the pilot, user manual link | Done |
 | `outdoor-grill.html` | Lighting the Weber Genesis S-335, shutting it down, user manual link | Done |
 | `outdoor-deck-firepit.html` | Lighting the deck firepit, gas warning, animated GIF | Done |
-| `ev-charger.html` | Tesla Wall Connector: handle, NACS plug, charging lights, technical details | Done |
+| `ev-charger.html` | Tesla Wall Connector: handle, NACS plug, charging lights, technical details (40 A charge rate, 50 A breaker, adapters), manual link | Done |
+| `restaurants.html` | Dinner and lunch recommendations, each with Apple Maps and Google Maps directions | Done |
+| `activities.html` | Things to Do: downtown, scenic railway, wineries, Mercier Orchards, Lake Blue Ridge, hikes, and day trips, each with map directions | Done |
 | `book.html` | Book the next stay on six platforms, share button | Done |
 | `hot-tub.html` | Glass warning, cover, control panel, temperature, jets, waterfall and jet adjustment | Done |
 | `heating-cooling.html` | Three Ecobee thermostat zones: changing, heating and cooling, open-door note, user manual link | Done |
@@ -36,8 +38,9 @@ Every page is in the dark design.
 |---|---|
 | `style.css` | All styles, shared by every page |
 | `lightbox.js` | Click-to-enlarge viewer for photos that have a `data-full` attribute |
+| `maps-picker.js` | Bottom sheet that offers Apple Maps or Google Maps when a place link is selected |
 | `STYLE_GUIDE.md` | Design and writing rules for the guide |
-| `images/` | All photos, logos and animations (see below) |
+| `images/` | All photos, logos, and animations (see below) |
 
 ## Images folder
 
@@ -84,9 +87,9 @@ Each page is self-contained HTML. Open the page, change the text, and redeploy. 
 ## Adding a new guide page
 
 1. Copy a finished page with a similar layout (`fireplace.html` for steps with photos, `wifi.html` for simple information) and rename it.
-2. Update `<title>`, the page icon, the `<h1>` and the cards. Delete anything you do not need.
+2. Update `<title>`, the page icon, the `<h1>`, and the cards. Delete anything you do not need.
 3. Add the photos and make web copies (see the image steps in `STYLE_GUIDE.md`).
-4. Add a matching `<a class="row" …>` to the list in `index.html`.
+4. Add a matching `<a class="row" …>` to the right section in `index.html` (Inside the Cabin, Outdoors, Local Favorites, or Come Back Soon).
 5. Preview it on a phone, then deploy.
 
 ## To do and housekeeping
@@ -94,7 +97,9 @@ Each page is self-contained HTML. Open the page, change the text, and redeploy. 
 - **`images/evcharger/Charging.mov` (6 MB)** is not used by the site (the page uses `charging.gif`). It is under the file limit, but you can move it out.
 - **`images/hottub/HotTub-JetsOn.mov` (31 MB) must be moved out of the project.** It is over Cloudflare's 25 MB file limit and nothing uses it now that `jets-on.gif` exists.
 - `images/hottub/` also holds the full-size original photos (about 35 MB in total). The page uses the smaller `*-web.jpg` and `*-full.jpg` copies, so the originals can be moved out to keep the site light.
-- `images/booking-logo.png`, `marriott-logo.png` and `vrbo-logo.png` are empty leftovers from failed downloads. Nothing uses them, so they can be deleted.
+- `images/booking-logo.png`, `marriott-logo.png`, and `vrbo-logo.png` are empty leftovers from failed downloads. Nothing uses them, so they can be deleted.
 - The Airbnb logo is still its coral color. The others are white (Booking.com has a light blue ".com"). Make the Airbnb logo white too if you want them to match.
 - No user manual link yet for the hot tub (a Caldera Spas model).
+- The EV charger "User Manual" link is Tesla's Gen 3 Wall Connector **installation** manual. Swap it if a guest-facing user manual turns up.
+- Map directions on the Restaurants and Things to Do pages are searches by name and town, not exact addresses. Spot-check that each one lands on the right place, especially Kerith House. Twisted Tomato's search points to Blue Ridge, not the McCaysville location.
 - The heating page links the Ecobee3 user guide, but the exact Ecobee model in each zone is not recorded. The page subtitle just says "Ecobee thermostat".
