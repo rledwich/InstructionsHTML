@@ -3,46 +3,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#24473a">
-  <title>TVs & Streaming · The Evergreen Bear</title>
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#121a15">
+  <title>TVs &amp; Streaming · The Evergreen Bear</title>
+  <link rel="icon" href="images/profile-icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html">
-      <img class="logo" src="logo.svg" alt="The Evergreen Bear logo" width="80" height="80">
-      <div class="brand-name">The Evergreen Bear</div>
-    </a>
-    <p class="address">741 Price Road, Blue Ridge, GA 30064</p>
-  </header>
   <main class="container">
-    <a class="back" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Cabin Guide</a>
+    <a class="back" href="index.html">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      Cabin Guide
+    </a>
     <div class="page-title">
       <span class="row-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M10.2 8.3v4.4l3.8-2.2z"/></svg></span>
       <h1>TVs &amp; Streaming</h1>
     </div>
+
+    <!-- YouTube TV -->
     <section class="card">
-      <h2>Turning on the TV</h2>
-      <ol class="steps">
-        <li>[Which remote to use]</li>
-        <li>[How to power on]</li>
-        <li>[How to get to the streaming home screen]</li>
+      <div class="ytv-header">
+        <img src="images/youtube-tv-logo.svg" alt="YouTube TV" class="ytv-logo">
+        <span class="pill-included">Included with your stay</span>
+      </div>
+      <p class="card-body">Every TV includes YouTube TV — live, premium cable TV with 100+ channels including sports, news, and entertainment. No cable box required.</p>
+      <div class="field" style="margin-top:14px">
+        <span class="label">Access</span>
+        <span class="value-sm">Pre-loaded on every Fire TV Stick. Open the YouTube TV app to start watching.</span>
+      </div>
+      <div class="field">
+        <span class="label">Account</span>
+        <span class="value-sm">Cabin account — no login needed.</span>
+      </div>
+      <ol class="steps" style="margin-top:14px">
+        <li>Open the <strong>YouTube TV</strong> app on any Fire TV.</li>
+        <li>Go to <strong>Live</strong> to browse what's on now across 100+ channels.</li>
+        <li>Go to <strong>Library</strong> to find on-demand shows and movies.</li>
+        <li>Tap <strong>Sports</strong> for a dedicated view of live games, scores, and upcoming events — NFL, NBA, MLB, college sports, and more.</li>
       </ol>
     </section>
+
+    <!-- Local Channels -->
     <section class="card">
-      <h2>Streaming apps</h2>
-      <p>[Which apps are installed, e.g. Netflix, YouTube TV, Disney+. Note whether any are already signed in or if guests should use their own accounts.]</p>
+      <h2>Local Atlanta Channels</h2>
+      <div class="field">
+        <span class="label">ABC</span>
+        <span class="value-sm">WSB-TV — local news, weather &amp; events</span>
+      </div>
+      <div class="field">
+        <span class="label">NBC</span>
+        <span class="value-sm">WXIA — 11Alive</span>
+      </div>
+      <div class="field">
+        <span class="label">CBS</span>
+        <span class="value-sm">WGCL — CBS46</span>
+      </div>
+      <div class="field">
+        <span class="label">FOX</span>
+        <span class="value-sm">WAGA — Fox 5 Atlanta</span>
+      </div>
+      <div class="field">
+        <span class="label">College Sports</span>
+        <span class="value-sm">SEC Network — UGA Bulldogs and all SEC football &amp; basketball</span>
+      </div>
+      <div class="field">
+        <span class="label">Atlanta Sports</span>
+        <span class="value-sm">Bally Sports Southeast — Atlanta Braves &amp; Hawks</span>
+      </div>
     </section>
+
+    <!-- YouTube -->
     <section class="card">
-      <h2>Before you check out</h2>
-      <p>Please sign out of any personal streaming accounts you used during your stay.</p>
+      <h2>YouTube</h2>
+      <p class="card-body">A house YouTube account is signed in on every TV so you can browse and stream freely without needing your own account.</p>
     </section>
+
+    <!-- Other services -->
     <section class="card">
-      <h2>TV locations</h2>
-      <p>[Living room, bedrooms, game room, etc.]</p>
+      <h2>Your Own Streaming Services</h2>
+      <p class="card-body">Netflix, HBO Max, Apple TV+, and other services are not included. You can sign into your own accounts on any Fire TV Stick.</p>
+      <ol class="steps" style="margin-top:14px">
+        <li>Press the home button on the Fire TV remote.</li>
+        <li>Navigate to the app you want (or search for it in the App Store).</li>
+        <li>Sign in with your own account.</li>
+        <li>Enjoy — and remember to log out before you leave.</li>
+      </ol>
     </section>
+
+    <!-- Logout reminder -->
+    <section class="card card-warning">
+      <div class="warning-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="warning-icon" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p class="warning-text">Please log out of any personal streaming accounts before checkout. Go to <strong>Settings → My Account → Sign Out</strong> in each app.</p>
+      </div>
+    </section>
+
   </main>
-  <footer class="site-footer">Questions? Contact your host through your booking app.</footer>
 </body>
 </html>

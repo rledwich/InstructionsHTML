@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 36" role="img" aria-label="YouTube TV">
+  <!-- YouTube wordmark red play button -->
+  <rect x="0" y="4" width="40" height="28" rx="7" fill="#FF0000"/>
+  <polygon points="16,10 32,18 16,26" fill="#FFFFFF"/>
+  <!-- YouTube text -->
+  <text x="46" y="25" font-family="-apple-system, Helvetica, Arial, sans-serif" font-weight="700" font-size="18" fill="#FFFFFF" letter-spacing="-0.3">YouTube</text>
+  <!-- TV text -->
+  <text x="134" y="25" font-family="-apple-system, Helvetica, Arial, sans-serif" font-weight="400" font-size="18" fill="#FFFFFF" letter-spacing="0">TV</text>
+</svg>

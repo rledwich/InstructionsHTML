@@ -3,38 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#24473a">
+  <meta name="theme-color" content="#121a15">
   <title>WiFi · The Evergreen Bear</title>
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="icon" href="images/profile-icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html">
-      <img class="logo" src="logo.svg" alt="The Evergreen Bear logo" width="80" height="80">
-      <div class="brand-name">The Evergreen Bear</div>
-    </a>
-    <p class="address">741 Price Road, Blue Ridge, GA 30064</p>
-  </header>
   <main class="container">
-    <a class="back" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Cabin Guide</a>
+    <a class="back" href="index.html">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      Cabin Guide
+    </a>
     <div class="page-title">
       <span class="row-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.6a10 10 0 0 1 14 0"/><path d="M8.5 16.3a5 5 0 0 1 7 0"/><circle cx="12" cy="19.8" r="1.2" fill="currentColor" stroke="none"/></svg></span>
       <h1>WiFi</h1>
     </div>
+
     <section class="card">
-      <div class="field"><span class="label">Network</span><span class="value">[Network name]</span></div>
-      <div class="field"><span class="label">Password</span><span class="value mono">[Password]</span></div>
+      <div class="field">
+        <span class="label">Network</span>
+        <span class="value">The Evergreen Bear</span>
+      </div>
+      <div class="field">
+        <span class="label">Password</span>
+        <span class="value mono" id="wifi-password">HibernateLater!
+          <button class="copy-btn" onclick="copyPassword()" aria-label="Copy password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </span>
+      </div>
     </section>
+
+    <div class="qr-wrap">
+      <p class="qr-label">Scan with your camera to join</p>
+      <img class="qr-code" src="images/wifi-qr.png" alt="WiFi QR code" width="200" height="200">
+      <p class="qr-note">On iPhone, open the Camera app and point it at the code. No password needed.</p>
+    </div>
+
     <section class="card">
-      <h2>How to connect</h2>
-      <ol class="steps">
-        <li>Open Settings and tap Wi-Fi.</li>
-        <li>Choose the network above.</li>
-        <li>Enter the password.</li>
-      </ol>
+      <div class="field">
+        <span class="label">Provider</span>
+        <span class="value-sm">ETC</span>
+      </div>
+      <div class="field">
+        <span class="label">Speed</span>
+        <span class="value-sm">200 Mbps down · 10 Mbps up</span>
+      </div>
+      <div class="field">
+        <span class="label">Coverage</span>
+        <span class="value-sm">Whole home via 3× Eero Pro mesh</span>
+      </div>
+      <div class="field">
+        <span class="label">Nodes</span>
+        <span class="value-sm">Main living area · Master bedroom · Downstairs</span>
+      </div>
+      <div class="field">
+        <span class="label">Outdoor reach</span>
+        <span class="value-sm">Hot tub, deck, fire pit &amp; driveway</span>
+      </div>
+      <div class="field">
+        <span class="label">Good for</span>
+        <span class="value-sm">Multiple devices, 4K streaming, video calls</span>
+      </div>
     </section>
+
+    <a class="join-btn" href="WIFI:T:WPA;S:The%20Evergreen%20Bear;P:HibernateLater%21;;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.6a10 10 0 0 1 14 0"/><path d="M8.5 16.3a5 5 0 0 1 7 0"/><circle cx="12" cy="19.8" r="1.2" fill="currentColor" stroke="none"/></svg>
+      Tap to Join — Android
+    </a>
+    <p class="join-note">Android only. iPhone users, use the QR code above.</p>
+
   </main>
-  <footer class="site-footer">Questions? Contact your host through your booking app.</footer>
+  <script>
+    const isAndroid = /Android/.test(navigator.userAgent);
+    if (!isAndroid) {
+      document.querySelector('.join-btn').style.display = 'none';
+      document.querySelector('.join-note').style.display = 'none';
+    }
+
+    function copyPassword() {
+      const text = 'HibernateLater!';
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(flashCopied);
+      } else {
+        // Fallback for HTTP / older iOS
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+        document.body.appendChild(el);
+        el.focus();
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        flashCopied();
+      }
+    }
+
+    function flashCopied() {
+      const btn = document.querySelector('.copy-btn');
+      btn.classList.add('copied');
+      setTimeout(() => btn.classList.remove('copied'), 2000);
+    }
+  </script>
+
 </body>
 </html>
